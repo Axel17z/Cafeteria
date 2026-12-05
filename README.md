@@ -25,31 +25,32 @@ Java 17 · Jakarta EE 10 (Servlets 6, JSP, JSTL) · Apache Tomcat 10.1 · Maven 
    git clone <url-del-repositorio>
    cd Cafeteria
    ```
-2. **Crear la base de datos y los datos de prueba** (¡el script borra la base `cafeteria` si ya existe!):
-   ```bash
+2. **Crear la base de datos y los datos de prueba**
+  
+4. ```bash
    mysql -u root -p < db/schema.sql
    ```
    También puedes abrir `db/schema.sql` en MySQL Workbench y ejecutarlo.
-3. **Configurar credenciales.** Copia la plantilla `db.properties.example` (en la raíz del proyecto) a `src/main/resources/db.properties` y edítala:
+5. **Configurar credenciales.** Copia la plantilla `db.properties.example` (en la raíz del proyecto) a `src/main/resources/db.properties` y edítala:
    ```bash
    cp db.properties.example src/main/resources/db.properties
    ```
    Cambia `db.user`, `db.password` y pon un `jwt.secret` largo y aleatorio (`openssl rand -base64 48`).
    `db.properties` está en `.gitignore`: nunca se sube al repositorio.
    Alternativa: define las variables de entorno `DB_URL`, `DB_USER`, `DB_PASSWORD` y `JWT_SECRET`, que tienen prioridad sobre el archivo.
-4. **Compilar**
+6. **Compilar**
    ```bash
    mvn clean package
    ```
    Genera `target/cafeteria.war`.
-5. **Desplegar en Tomcat.** Copia el WAR como `ROOT.war` para que la aplicación quede en la raíz (`http://localhost:8080/`):
+7. **Desplegar en Tomcat.** Copia el WAR como `ROOT.war` para que la aplicación quede en la raíz (`http://localhost:8080/`):
    ```bash
    rm -rf $TOMCAT/webapps/ROOT
    cp target/cafeteria.war $TOMCAT/webapps/ROOT.war
    $TOMCAT/bin/startup.sh        # en Windows: startup.bat
    ```
    Si lo copias como `cafeteria.war`, las URL llevarán el prefijo `/cafeteria`.
-6. **Imágenes subidas.** Se guardan fuera del WAR en `~/aroma-uploads` (cámbialo con `-Daroma.upload.dir=/ruta`). Si el directorio no existe, se crea solo.
+8. **Imágenes subidas.** Se guardan fuera del WAR en `~/aroma-uploads` (cámbialo con `-Daroma.upload.dir=/ruta`). Si el directorio no existe, se crea solo.
 
 ## Direcciones
 

@@ -23,7 +23,7 @@ Java 17 · Jakarta EE 10 (Servlets 6, JSP, JSTL) · Apache Tomcat 10.1 · Maven 
 1. **Clonar el repositorio**
    ```bash
    git clone <https://github.com/Axel17z/Cafeteria.git>
-   cd Cafeteria
+   cd Cafeteria-master
    ```
 2. **Crear la base de datos y los datos de prueba**
   

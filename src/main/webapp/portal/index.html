@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Menú de la cafetería: bebidas, postres y alimentos">
+    <meta name="author" content="Equipo Cafetería">
+    <title>Menú | Cafetería</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <script type="module" src="js/menu.js"></script>
+</head>
+<body class="l-pagina">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="l-cabecera">
+        <h1>Cafetería</h1>
+        <nav aria-label="Menú principal">
+            <ul class="nav" id="nav">
+                <li><a href="index.html">Menú</a></li>
+                <li><a href="login.html">Iniciar sesión</a></li>
+                <li><a href="registro.html">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="l-contenido" id="contenido">
+        <div class="l-tienda">
+            <section aria-labelledby="titulo-menu">
+                <h2 id="titulo-menu">Nuestro menú</h2>
+                <form class="filtros" id="filtros" role="search">
+                    <label for="buscar">Buscar</label>
+                    <input type="search" id="buscar" placeholder="Ej. capuchino">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria">
+                        <option value="0">Todas</option>
+                    </select>
+                </form>
+                <p id="mensaje" class="mensaje" role="status"></p>
+                <div class="l-rejilla" id="productos"></div>
+            </section>
+
+            <aside class="carrito" aria-labelledby="titulo-carrito">
+                <h2 id="titulo-carrito">Tu pedido</h2>
+                <ul id="lista-carrito" class="lista-carrito"></ul>
+                <p class="total">Total: <strong id="total-carrito">$0.00</strong></p>
+                <button type="button" class="boton" id="pedir" disabled>Confirmar pedido</button>
+                <button type="button" class="boton boton-secundario" id="vaciar">Vaciar</button>
+                <p id="estado-pedido" class="mensaje" role="status"></p>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="l-pie"><p>Proyecto Final · Aplicaciones Web</p></footer>
+</body>
+</html>

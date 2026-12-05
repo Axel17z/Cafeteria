@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+
+    <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
+    <!-- Las JSP y los fragmentos (.jspf) se leen en UTF-8: evita "CafeterÃ­a" en vez de "Cafetería" -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+    <session-config><session-timeout>30</session-timeout></session-config>
+
+    <!-- El orden de los filter-mapping define el orden de ejecución -->
+    <filter><filter-name>FlashFilter</filter-name><filter-class>mx.cafeteria.filter.FlashFilter</filter-class></filter>
+    <filter><filter-name>AuthFilter</filter-name><filter-class>mx.cafeteria.filter.AuthFilter</filter-class></filter>
+    <filter><filter-name>RolFilter</filter-name><filter-class>mx.cafeteria.filter.RolFilter</filter-class></filter>
+    <filter><filter-name>JwtFilter</filter-name><filter-class>mx.cafeteria.filter.JwtFilter</filter-class></filter>
+    <filter-mapping><filter-name>FlashFilter</filter-name><url-pattern>/*</url-pattern></filter-mapping>
+    <filter-mapping><filter-name>AuthFilter</filter-name><url-pattern>/admin/*</url-pattern></filter-mapping>
+    <filter-mapping><filter-name>RolFilter</filter-name><url-pattern>/admin/*</url-pattern></filter-mapping>
+
+    <!-- API REST protegida con JWT (el login, el registro y el catálogo son públicos) -->
+    <filter-mapping><filter-name>JwtFilter</filter-name><url-pattern>/api/pedidos/*</url-pattern></filter-mapping>
+    <filter-mapping><filter-name>JwtFilter</filter-name><url-pattern>/api/perfil</url-pattern></filter-mapping>
+
+    <error-page><error-code>403</error-code><location>/WEB-INF/views/error/403.jsp</location></error-page>
+    <error-page><error-code>404</error-code><location>/WEB-INF/views/error/404.jsp</location></error-page>
+    <error-page><error-code>500</error-code><location>/WEB-INF/views/error/500.jsp</location></error-page>
+    <error-page><exception-type>java.lang.Throwable</exception-type><location>/WEB-INF/views/error/500.jsp</location></error-page>
+</web-app>

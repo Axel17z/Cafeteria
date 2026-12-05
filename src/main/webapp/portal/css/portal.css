@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Portal público · CSS organizado con SMACSS
+   1. Base   2. Layout (prefijo l-)   3. Módulos   4. Estado (prefijo is-)
+   5. Responsivo
+   ========================================================================== */
+
+/* ---------- 1. BASE: variables y elementos sin clase ---------- */
+:root {
+    --cafe: #5b3a29; --oscuro: #3e2518; --crema: #f6efe7; --texto: #2b2118;
+    --borde: #d8c9bb; --error: #a12622; --exito: #2e6b34; --radio: 8px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; background: var(--crema); color: var(--texto); line-height: 1.5; }
+a { color: var(--cafe); }
+label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="search"], select, textarea {
+    width: 100%; padding: .5rem; border: 1px solid var(--borde); border-radius: 6px; font: inherit; }
+input[type="file"] { display: block; }
+fieldset { border: 1px solid var(--borde); border-radius: 6px; margin-top: .75rem; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, button:focus-visible {
+    outline: 3px solid #c47f2c; outline-offset: 2px; }
+label[for]:has(+ [required])::after { content: " *"; color: var(--error); }
+
+/* ---------- 2. LAYOUT: estructura con Grid (mobile first) ---------- */
+.l-pagina { display: grid; min-height: 100vh; grid-template-columns: 1fr;
+            grid-template-areas: "cabecera" "contenido" "pie"; grid-template-rows: auto 1fr auto; }
+.l-cabecera { grid-area: cabecera; background: var(--cafe); color: #fff; padding: .75rem 1rem;
+              padding-inline: max(1rem, calc((100% - 1000px) / 2 + 1rem));
+              display: flex; flex-direction: column; gap: .5rem; }
+.l-cabecera h1 { margin: 0; }
+.l-contenido { grid-area: contenido; padding: 1rem; width: 100%; max-width: 1000px; justify-self: center; }
+.l-pie { grid-area: pie; text-align: center; padding: 1rem; font-size: .9rem; }
+.l-tienda { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+.l-rejilla { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+/* ---------- 3. MÓDULOS: componentes reutilizables (Flexbox) ---------- */
+/* Menú de navegación */
+.nav { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.nav a { display: block; padding: .4rem .8rem; color: #fff; text-decoration: none; border-radius: 6px; }
+.nav a:hover, .nav a[aria-current="page"] { background: var(--oscuro); }
+
+/* Botones */
+.boton { margin-top: 1rem; padding: .6rem 1.2rem; border: 0; border-radius: 6px; background: var(--cafe); color: #fff; font: inherit; cursor: pointer; }
+.boton:hover { background: var(--oscuro); }
+.boton-secundario { background: #fff; color: var(--cafe); border: 1px solid var(--cafe); }
+.boton-secundario:hover { background: var(--crema); }
+.boton-peligro { background: var(--error); }
+.boton-salir { margin: 0; background: transparent; border: 1px solid #fff; padding: .35rem .8rem; }
+
+/* Tarjeta de producto */
+.producto { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem;
+            transition: box-shadow .2s, transform .2s; }
+.producto:hover { box-shadow: 0 6px 16px rgb(0 0 0 / .12); transform: translateY(-2px); }
+.producto h3 { margin: 0 0 .25rem; }
+.producto .foto { display: block; width: 100%; height: 120px; margin-bottom: .75rem; border-radius: 6px; background: var(--borde); object-fit: cover; }
+div.foto { display: grid; place-items: center; font-size: 2rem; }
+div.foto::after { content: "☕"; }
+.producto .boton { margin-top: auto; align-self: flex-start; }
+.precio { font-weight: 700; color: var(--cafe); margin: .5rem 0 .75rem; }
+
+/* Filtros y formularios */
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.filtros label { margin: 0; }
+.filtros input, .filtros select { flex: 1 1 160px; }
+.formulario { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem; max-width: 560px; }
+.opcion { display: flex; align-items: center; gap: .5rem; font-weight: 400; }
+.vista-foto { display: block; max-width: 120px; margin-top: .5rem; border-radius: 6px; }
+
+/* Carrito de pedido */
+.carrito { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem; align-self: start; }
+.carrito h2 { margin-top: 0; }
+.lista-carrito { list-style: none; margin: 0; padding: 0; }
+.renglon { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid var(--borde); }
+.controles { display: flex; align-items: center; gap: .4rem; }
+.controles button { width: 2rem; height: 2rem; border: 1px solid var(--cafe); border-radius: 50%; background: #fff; font: inherit; cursor: pointer; }
+.total { font-size: 1.1rem; }
+
+/* Tabla de pedidos */
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; background: #fff; }
+.tabla th, .tabla td { padding: .6rem; border-bottom: 1px solid var(--borde); text-align: left; }
+.tabla thead th { background: var(--cafe); color: #fff; }
+.tabla tbody tr:nth-child(even) { background: var(--crema); }
+.tabla .acciones { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tabla .acciones .boton { margin-top: 0; padding: .35rem .8rem; }
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem; margin-top: 1rem; }
+
+/* Mensajes y accesibilidad */
+.mensaje { min-height: 1.5rem; margin: .5rem 0; }
+.saltar, .solo-lectores { position: absolute; left: -9999px; }
+.saltar:focus { left: .5rem; top: .5rem; background: #fff; padding: .5rem; z-index: 10; }
+
+/* ---------- 4. ESTADO: cambian según la interacción ---------- */
+.is-error { color: var(--error); font-weight: 600; }
+.is-error::before { content: "Error: "; }
+.is-success { color: var(--exito); font-weight: 600; }
+#errores { margin: .75rem 0 0; }
+.is-invalid { border-color: var(--error); }
+.boton:disabled { opacity: .65; cursor: not-allowed; }
+.estado-pendiente { color: #8a5a00; font-weight: 700; }
+.estado-preparando { color: #8a5a00; font-weight: 700; }
+.estado-listo, .estado-entregado { color: var(--exito); font-weight: 700; }
+.estado-cancelado { color: var(--error); font-weight: 700; }
+
+/* ---------- 5. RESPONSIVO ---------- */
+/* Punto de quiebre 1: tabletas */
+@media (min-width: 600px) {
+    .l-rejilla { grid-template-columns: repeat(2, 1fr); }
+    .l-cabecera { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+
+/* Punto de quiebre 2: escritorio */
+@media (min-width: 900px) {
+    .l-tienda { grid-template-columns: 2fr 1fr; }
+    .carrito { position: sticky; top: 1rem; }
+    .l-rejilla { grid-template-columns: repeat(3, 1fr); }
+    .l-contenido { padding: 2rem; }
+}

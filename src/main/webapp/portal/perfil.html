@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta y actualiza tus datos">
+    <meta name="author" content="Equipo Cafetería">
+    <title>Mi perfil | Cafetería</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <script type="module" src="js/perfil.js"></script>
+</head>
+<body class="l-pagina">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="l-cabecera">
+        <h1>Cafetería</h1>
+        <nav aria-label="Menú principal">
+            <ul class="nav" id="nav">
+                <li><a href="index.html">Menú</a></li>
+                <li><a href="login.html">Iniciar sesión</a></li>
+                <li><a href="registro.html">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="l-contenido" id="contenido">
+        <h2>Mi perfil</h2>
+        <form id="form-perfil" class="formulario" novalidate>
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="100">
+
+            <label for="email">Correo electrónico (no se puede cambiar)</label>
+            <input type="email" id="email" name="email" readonly>
+
+            <label for="telefono">Teléfono (10 dígitos)</label>
+            <input type="text" id="telefono" name="telefono" pattern="[0-9]{10}" inputmode="numeric">
+
+            <fieldset>
+                <legend>Preferencia de entrega</legend>
+                <label class="opcion"><input type="radio" name="entrega" value="local"> Recoger en tienda</label>
+                <label class="opcion"><input type="radio" name="entrega" value="mesa"> Servir en mesa</label>
+            </fieldset>
+
+            <label for="bebida">Bebida favorita</label>
+            <select id="bebida" name="bebida">
+                <option value="">Selecciona una opción</option>
+                <option>Café americano</option>
+                <option>Capuchino</option>
+                <option>Té</option>
+                <option>Bebida fría</option>
+            </select>
+
+            <label for="comentarios">Comentarios</label>
+            <textarea id="comentarios" name="comentarios" rows="3" maxlength="255"></textarea>
+
+            <p id="errores" role="alert"></p>
+            <button type="submit" class="boton">Guardar cambios</button>
+        </form>
+    </main>
+
+    <footer class="l-pie"><p>Proyecto Final · Aplicaciones Web</p></footer>
+</body>
+</html>

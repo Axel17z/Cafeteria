@@ -1,0 +1,6 @@
+target/
+nbproject/private/
+*.class
+
+# Configuración local con credenciales
+src/main/resources/db.properties

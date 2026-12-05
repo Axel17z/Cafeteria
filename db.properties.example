@@ -1,0 +1,9 @@
+# Copia este archivo como db.properties y ajusta los valores (db.properties NO se sube a Git).
+# Cualquier valor puede sobrescribirse con una variable de entorno: DB_URL, DB_USER, DB_PASSWORD, JWT_SECRET.
+db.url=jdbc:mysql://localhost:3306/cafeteria?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+db.user=root
+db.password=CAMBIA_ESTA_CONTRASENA
+
+# Cadena larga y aleatoria (mínimo 32 caracteres). Ejemplo para generarla: openssl rand -base64 48
+jwt.secret=CAMBIA_ESTA_CLAVE
+jwt.horas=2

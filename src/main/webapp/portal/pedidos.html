@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Historial y estado de tus pedidos">
+    <meta name="author" content="Equipo Cafetería">
+    <title>Mis pedidos | Cafetería</title>
+    <link rel="stylesheet" href="css/portal.css">
+    <script type="module" src="js/pedidos.js"></script>
+</head>
+<body class="l-pagina">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="l-cabecera">
+        <h1>Cafetería</h1>
+        <nav aria-label="Menú principal">
+            <ul class="nav" id="nav">
+                <li><a href="index.html">Menú</a></li>
+                <li><a href="login.html">Iniciar sesión</a></li>
+                <li><a href="registro.html">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="l-contenido" id="contenido">
+        <h2>Mis pedidos</h2>
+        <p id="mensaje" class="mensaje" role="status"></p>
+        <div class="tabla-scroll">
+            <table class="tabla">
+                <caption class="solo-lectores">Historial de pedidos</caption>
+                <thead>
+                    <tr><th scope="col">N.º</th><th scope="col">Fecha</th><th scope="col">Estado</th>
+                        <th scope="col">Total</th><th scope="col">Acciones</th></tr>
+                </thead>
+                <tbody id="filas"></tbody>
+            </table>
+        </div>
+        <section id="detalle" class="tarjeta" tabindex="-1" aria-live="polite" hidden></section>
+    </main>
+
+    <footer class="l-pie"><p>Proyecto Final · Aplicaciones Web</p></footer>
+</body>
+</html>
